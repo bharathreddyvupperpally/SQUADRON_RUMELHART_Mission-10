@@ -1,0 +1,4 @@
+# Mission-10 (SEC-10-VOID): Python standard library only (3.9+). Nothing to install to run the code or the tests.
+# Only needed to open / re-run the notebook ps10_solution.ipynb:
+jupyter
+nbformat

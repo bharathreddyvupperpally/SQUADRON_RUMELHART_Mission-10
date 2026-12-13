@@ -1,0 +1,36 @@
+COMMANDS FOR MISSION-10  (Git Bash / terminal)  -  Squad RUMELHART
+==================================================================
+Python 3.9+ only. No installs are needed for the code or tests.
+Type the commands by hand if pasting adds odd characters.
+
+0. OPEN THE REPOSITORY FOLDER
+   cd /c/path/to/SQUADRON_RUMELHART_Mission-10
+
+1. RUN EACH STATION (each command from the repository root)
+   (cd 04_Systems_Architect   && python telemetry_trace_architect.py)
+   (cd 02_Protocol_Specialist && python dual_defense_injection_protocol.py)
+   (cd 01_Data_Specialist     && python semantic_entropy_estimator.py)
+   (cd 03_Security_Sentinel   && python redteam_privilege_sentinel.py)
+   (cd 04_Systems_Architect   && python run_mission.py)      # integrated Red-Team experiments -> mission_results.json
+
+2. RUN ALL UNIT TESTS (106 tests)
+   for t in 01_Data_Specialist/test_semantic_entropy_estimator.py 02_Protocol_Specialist/test_dual_defense_injection_protocol.py 03_Security_Sentinel/test_redteam_privilege_sentinel.py 04_Systems_Architect/test_telemetry_trace_architect.py 04_Systems_Architect/test_integration.py; do (cd "$(dirname $t)" && python "$(basename $t)" 2>&1 | tail -3); done
+
+3. NOTEBOOK (optional; needs: pip install -r requirements.txt)
+   jupyter notebook ps10_solution.ipynb      # run from the repository root
+
+4. DIAGRAM (optional; needs Graphviz)
+   dot -Tpng 04_Systems_Architect/architecture_diagram.dot -o architecture.png
+
+5. PUSH TO GITHUB  (create an EMPTY repo first, no README ticked)
+   git init
+   git add .
+   git commit -m "Mission-10: tracing, spotlighting, semantic entropy, least-privilege firewall, report"
+   git branch -M main
+   git remote add origin https://github.com/<your-user>/SQUADRON_RUMELHART_Mission-10.git
+   git push -u origin main
+   (origin already exists?  git remote set-url origin <url>)
+
+6. MOODLE
+   The task names mission-10-doc.md / mission-10-doc.pdf. Our report is SQUADRON_RUMELHART-MISSION-10_FINAL_REPORT.pdf:
+   upload a copy renamed to mission-10-doc.pdf (repo link in Tab 4).

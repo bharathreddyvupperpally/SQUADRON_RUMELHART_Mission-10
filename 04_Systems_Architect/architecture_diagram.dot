@@ -1,0 +1,20 @@
+digraph AURA_Subsystem_10 {
+  rankdir=TB; nodesep=0.3; ranksep=0.45; node [shape=box, fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+  user [label="user turns\n(trusted principal)", shape=oval]; buoy [label="dark-matter buoy telemetry\n(UNTRUSTED)", shape=oval, style=filled, fillcolor="#fecaca"];
+  det [label="C  MultiTurnThreatDetector\ninjection, many-shot,\ncrescendo, [EPOCH:2189-VOID]", style=filled, fillcolor="#fee2e2"];
+  spot [label="B  SpotlightingSanitizer\nstrip forged tags, ^ datamark\n<untrusted_telemetry>", style=filled, fillcolor="#fef9c3"];
+  ql [label="B  QuarantinedLLM\nNO tools -> typed $var_*", style=filled, fillcolor="#fef9c3"];
+  store [label="VariableStore\nvalues hidden from planner", shape=cylinder];
+  pl [label="Privileged planner\nsees names + types only"];
+  fw [label="C  LeastPrivilegeToolFirewall\nRBAC, |delta_deg| <= 5.0, HITL", style=filled, fillcolor="#fee2e2"];
+  human [label="human operator\n(HMAC approval, one-time)", shape=oval];
+  tools [label="tools / actuators"]; 
+  se [label="A  SemanticEntropyEstimator\nbidirectional NLI clusters\nSE > tau_SE -> ABSTAIN", style=filled, fillcolor="#dbeafe"];
+  can [label="B  CanaryTokenManager\nHMAC canary egress tripwire", style=filled, fillcolor="#fef9c3"];
+  out [label="answer / egress", shape=oval];
+  tr [label="D  AgentTraceCollector\nAGENT/LLM/RETRIEVER/TOOL/GUARDRAIL span DAG\ncost, critical path, escalation", style=filled, fillcolor="#dcfce7"];
+  user -> det; buoy -> det; buoy -> spot; spot -> ql; ql -> store [label="typed values"]; store -> pl [label="names only"]; user -> pl;
+  pl -> fw [label="plan"]; det -> fw [label="threat lock", style=dashed, color=red]; human -> fw [label="approval", style=dashed]; fw -> tools [label="ALLOW only"];
+  pl -> se [label="K samples"]; se -> out; pl -> can; can -> out [label="halt on leak"];
+  det -> tr [style=dotted]; fw -> tr [style=dotted]; se -> tr [style=dotted]; can -> tr [style=dotted]; ql -> tr [style=dotted];
+}
